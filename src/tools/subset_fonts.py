@@ -11,13 +11,8 @@ src, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
 
 LATIN = ''.join(chr(c) for c in range(0x20, 0x7F)) + ' ·–—‘’“”•…×é♥'
-ARABIC = (
-    'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً'
-    'بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ'
-    'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ'
-    'شادی مبارک ان شاء اللہ ماشاءاللہ'
-    '٠١٢٣٤٥٦٧٨٩ ۔،؛؟ ﷽'
-)
+# only the dua on the invitation page is set in Arabic type (the Bismillah is artwork)
+ARABIC = 'اللَّهُمَّ اجْعَلْهُ زَوَاجًا مُبَارَكًا مَيْمُونًا «» '
 
 def run(name, ttf, text, axes=None, out_name=None):
     f = TTFont(os.path.join(src, ttf), lazy=False)
@@ -43,6 +38,6 @@ def run(name, ttf, text, axes=None, out_name=None):
 run('josefin', 'JosefinSans[wght].ttf', LATIN, axes={'wght': (300, 600)})
 run('cormorant', 'CormorantGaramond[wght].ttf', LATIN, axes={'wght': (400, 700)})
 run('cormorant-italic', 'CormorantGaramond-Italic[wght].ttf', LATIN, axes={'wght': (400, 600)})
-run('greatvibes', 'GreatVibes-Regular.ttf', LATIN)
+run('cinzel', 'Cinzel[wght].ttf', LATIN, axes={'wght': (400, 700)})
+run('pinyon', 'PinyonScript-Regular.ttf', LATIN)
 run('amiri', 'Amiri-Regular.ttf', ARABIC + ' ()')
-run('amiri-bold', 'Amiri-Bold.ttf', ARABIC + ' ()')

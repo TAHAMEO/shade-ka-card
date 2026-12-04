@@ -2,11 +2,11 @@
 
 Usage (from the repo root):  python3 -I src/tools/build.py
 Optional: OG_IMAGE_URL=<absolute url of og.jpg> for the link-preview picture.
-"""
-import base64, json, os, random, sys
 
-import numpy as np
-from PIL import Image
+Artwork comes from src/assets/b/*.webp (rendered by the scripts in src/tools/art/);
+each file becomes the CSS variable --img-<name without dashes>.
+"""
+import base64, glob, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SRC = os.path.join(ROOT, 'src')
@@ -24,10 +24,11 @@ def read(path):
 
 
 FONTS = [
-    ('Josefin Sans', 'josefin.woff2', 'normal', '300 600'),
+    ('Cinzel', 'cinzel.woff2', 'normal', '400 700'),
+    ('Pinyon Script', 'pinyon.woff2', 'normal', '400'),
     ('Cormorant Garamond', 'cormorant.woff2', 'normal', '400 700'),
     ('Cormorant Garamond', 'cormorant-italic.woff2', 'italic', '400 600'),
-    ('Great Vibes', 'greatvibes.woff2', 'normal', '400'),
+    ('Josefin Sans', 'josefin.woff2', 'normal', '300 600'),
     ('Amiri', 'amiri.woff2', 'normal', '400'),
 ]
 
@@ -40,45 +41,28 @@ def font_css():
     return '\n'.join(out)
 
 
-def glint_points(n=72, seed=4):
-    """Pick sparkle spots on the gold filigree of the card art (card pixel coords)."""
-    im = np.asarray(Image.open(os.path.join(A, 'card-art.webp')).convert('RGB')).astype(np.float64)
-    r, g, b = im[..., 0], im[..., 1], im[..., 2]
-    mx, mn = im.max(2), im.min(2)
-    sat = (mx - mn) / (mx + 1e-6)
-    gold = (r > 175) & (g > 140) & (b < 150) & (r - b > 70) & (sat > .3) & (r >= g)
-    pts = []
-    cell = 26
-    H, W = gold.shape
-    for y0 in range(0, H, cell):
-        for x0 in range(0, W, cell):
-            m = gold[y0:y0 + cell, x0:x0 + cell]
-            if m.sum() > cell * cell * .12:
-                ys, xs = np.nonzero(m)
-                lum = im[y0:y0 + cell, x0:x0 + cell].sum(2)[ys, xs]
-                k = int(lum.argmax())
-                pts.append((int(x0 + xs[k]), int(y0 + ys[k])))
-    random.Random(seed).shuffle(pts)
-    # keep them spread out
-    keep = []
-    for p in pts:
-        if all((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 > 48 ** 2 for q in keep):
-            keep.append(p)
-        if len(keep) >= n:
-            break
-    return keep
+COVER = ['satin', 'doors', 'sealgroup', 'inner', 'seal']
+
+
+def assets_scripts():
+    """Two scripts: the cover's artwork first (so it can show while the rest
+    downloads), then the story pages' artwork."""
+    files = sorted(glob.glob(os.path.join(A, 'b', '*.webp')))
+    keyed = {os.path.splitext(os.path.basename(p))[0].replace('-', ''): p for p in files}
+    first = ['%s:"data:image/webp;base64,%s"' % (k, b64(keyed[k])) for k in COVER if k in keyed]
+    first.append('bism:"data:image/png;base64,%s"' % b64(os.path.join(A, 'bismillah-mask.png')))
+    rest_keys = sorted(k for k in keyed if k not in COVER)
+    rest = ['%s:"data:image/webp;base64,%s"' % (k, b64(keyed[k])) for k in rest_keys]
+    tag = '<script>window.__setAssets&&window.__setAssets({%s});</script>'
+    return tag % ','.join(first) + '\n' + tag % ','.join(rest), [k for k in COVER if k in keyed] + rest_keys
 
 
 def main():
     html = read(os.path.join(SRC, 'template.html'))
     css = read(os.path.join(SRC, 'style.css'))
     js = read(os.path.join(SRC, 'app.js'))
-    glints = glint_points()
-    js = js.replace('__GLINTS__', json.dumps(glints, separators=(',', ':')))
     style = '<style>\n' + font_css() + '\n' + css + '\n</style>'
-    assets = ('<script>window.__setAssets&&window.__setAssets({art:"data:image/webp;base64,%s",'
-              'bism:"data:image/png;base64,%s"});</script>' % (b64(os.path.join(A, 'card-art.webp')),
-                                                               b64(os.path.join(A, 'bismillah-mask.png'))))
+    assets, keys = assets_scripts()
     html = html.replace('<!--STYLE-->', style)
     html = html.replace('<!--SCRIPT-->', '<script>\n' + js + '\n</script>')
     html = html.replace('<!--ASSETS-->', assets)
@@ -90,7 +74,7 @@ def main():
     out = os.path.join(ROOT, 'index.html')
     with open(out, 'w', encoding='utf-8') as f:
         f.write(html)
-    print('wrote', out, '%.0f KB' % (os.path.getsize(out) / 1024), '| glints:', len(glints))
+    print('wrote', out, '%.0f KB' % (os.path.getsize(out) / 1024), '| art:', ', '.join(keys))
 
 
 if __name__ == '__main__':
