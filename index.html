@@ -383,6 +383,11 @@ button { font: inherit; color: inherit; }
 .guest-line { font: italic 500 19px / 1.45 var(--serif); color: var(--ink); margin-bottom: 6px; }
 .sig { font: 400 48px / 1.2 var(--script); color: var(--wine); }
 .sig-date { font: 600 14px / 1 var(--serif); letter-spacing: .34em; color: var(--muted); margin-top: 4px; }
+/* R.S.V.P names, as printed on the card */
+.rsvp { margin-top: 30px; }
+.rsvp-h { font: 600 15px / 1 var(--serif); letter-spacing: .32em; padding-left: .32em; color: var(--mauve); margin-bottom: 12px; }
+.rsvp-list { list-style: none; }
+.rsvp-list li { font: 500 17px / 1.75 var(--serif); color: var(--ink); }
 .venue-art { width: calc(100% + 60px); aspect-ratio: 1080 / 820; margin: 18px -30px 0; background: var(--img-venue) 50% 100% / 100% auto no-repeat; }
 
 /* ---------------------------------------------------------------- chrome */
@@ -527,6 +532,17 @@ body.ready .loader { opacity: 0; pointer-events: none; }
       <p class="guest-line rv" id="guestLine" hidden></p>
       <p class="sig rv">Kainat &amp; Areeb</p>
       <p class="sig-date rv">30 &middot; 12 &middot; 2026</p>
+      <div class="rsvp">
+        <p class="rsvp-h rv">R.S.V.P</p>
+        <ul class="rsvp-list">
+          <li class="rv">CH: Haji Muhammad Ashraf Buttar</li>
+          <li class="rv">CH: Gulam Mustafa Gill</li>
+          <li class="rv">CH: Zahid Parvaiz Buttar</li>
+          <li class="rv">CH: Abdullah Javed Buttar</li>
+          <li class="rv">CH: Ahmed Mustafa Gill</li>
+          <li class="rv">CH: Ahtisham Javed Buttar</li>
+        </ul>
+      </div>
       <div class="btns small rv">
         <button class="btn ghost" id="shareBtn" type="button"><svg aria-hidden="true"><use href="#icShare"/></svg>Share</button>
         <button class="btn ghost" id="replayBtn" type="button"><svg aria-hidden="true"><use href="#icReplay"/></svg>Watch again</button>
