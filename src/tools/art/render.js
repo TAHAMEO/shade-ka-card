@@ -21,6 +21,13 @@ const fs = require('fs'), path = require('path');
     window.IMG = {};
     await Promise.all(Object.keys(imgs).map(k => new Promise(r => { const i = new Image(); i.onload = () => { window.IMG[k] = i; r(); }; i.onerror = r; i.src = imgs[k]; })));
   }, imgs);
+  // web fonts a scene may letter with (e.g. the venue sign)
+  const FD = path.join(__dirname, '..', '..', 'assets', 'fonts');
+  const faces = [['Cinzel', 'cinzel.woff2', '400 700'], ['Pinyon Script', 'pinyon.woff2', '400']]
+    .filter(f => fs.existsSync(path.join(FD, f[1])))
+    .map(f => `@font-face{font-family:'${f[0]}';src:url(data:font/woff2;base64,${fs.readFileSync(path.join(FD, f[1])).toString('base64')}) format('woff2');font-weight:${f[2]}}`);
+  await pg.addStyleTag({ content: faces.join('\n') });
+  await pg.evaluate(async () => { await Promise.all([document.fonts.load('600 30px Cinzel'), document.fonts.load('40px "Pinyon Script"')]); });
   await pg.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'flora.js'), 'utf8') });
   await pg.addScriptTag({ content: fs.readFileSync(scene, 'utf8') });
   const names = await pg.evaluate(() => Object.keys(window.LAYERS));

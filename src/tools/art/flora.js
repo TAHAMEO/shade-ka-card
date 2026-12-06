@@ -79,7 +79,7 @@
         var lit = .5 + .5 * Math.cos(a - lightA);
         // body + soft cast shadow onto the petals below
         g.save();
-        g.shadowColor = 'rgba(30,4,6,' + (.36 - depth * .08) + ')';
+        g.shadowColor = 'rgba(' + (o.shadowCol || '30,4,6') + ',' + ((.36 - depth * .08) * (o.shadowK != null ? o.shadowK : 1)) + ')';
         g.shadowBlur = R * (.18 - depth * .08);
         g.shadowOffsetX = R * .02; g.shadowOffsetY = R * .055;
         var gr = g.createRadialGradient(0, 0, R * .03, 0, 0, rt * 1.02);
@@ -139,8 +139,9 @@
     g.restore();
     // place it, with a soft contact shadow underneath
     G0.save();
+    var csA = o.cs != null ? o.cs : .32;
     var sh = G0.createRadialGradient(x + R * .08, y + R * .14, R * .3, x + R * .08, y + R * .14, R * 1.08);
-    sh.addColorStop(0, 'rgba(40,10,8,.32)'); sh.addColorStop(1, 'rgba(40,10,8,0)');
+    sh.addColorStop(0, 'rgba(40,10,8,' + csA + ')'); sh.addColorStop(1, 'rgba(40,10,8,0)');
     G0.fillStyle = sh; G0.beginPath(); G0.ellipse(x + R * .08, y + R * .14, R * 1.08, R * .95, 0, 0, TAU); G0.fill();
     G0.drawImage(c, x - N / 2, y - N / 2);
     G0.restore();

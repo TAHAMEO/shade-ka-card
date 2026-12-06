@@ -4,7 +4,8 @@ Usage (from the repo root):  python3 -I src/tools/build.py
 Optional: OG_IMAGE_URL=<absolute url of og.jpg> for the link-preview picture.
 
 Artwork comes from src/assets/b/*.webp (rendered by the scripts in src/tools/art/);
-each file becomes the CSS variable --img-<name without dashes>.
+each file becomes the CSS variable --img-<name without dashes>.  The Bismillah
+calligraphy (src/assets/bismillah-mask.png) becomes --bism.
 """
 import base64, glob, os, sys
 
@@ -24,12 +25,9 @@ def read(path):
 
 
 FONTS = [
-    ('Cinzel', 'cinzel.woff2', 'normal', '400 700'),
     ('Pinyon Script', 'pinyon.woff2', 'normal', '400'),
     ('Cormorant Garamond', 'cormorant.woff2', 'normal', '400 700'),
     ('Cormorant Garamond', 'cormorant-italic.woff2', 'italic', '400 600'),
-    ('Josefin Sans', 'josefin.woff2', 'normal', '300 600'),
-    ('Amiri', 'amiri.woff2', 'normal', '400'),
 ]
 
 
@@ -41,20 +39,21 @@ def font_css():
     return '\n'.join(out)
 
 
-COVER = ['satin', 'doors', 'sealgroup', 'inner', 'seal']
+# the sealed envelope: shown first, so it is sent first
+COVER = ['envside', 'envbot', 'envtop', 'seal', 'envsidegold', 'envbotgold', 'envsideline', 'envbotline']
 
 
 def assets_scripts():
-    """Two scripts: the cover's artwork first (so it can show while the rest
-    downloads), then the story pages' artwork."""
+    """Two scripts: the envelope's artwork first (so it can show while the rest
+    is read), then the invitation's artwork."""
     files = sorted(glob.glob(os.path.join(A, 'b', '*.webp')))
     keyed = {os.path.splitext(os.path.basename(p))[0].replace('-', ''): p for p in files}
     first = ['%s:"data:image/webp;base64,%s"' % (k, b64(keyed[k])) for k in COVER if k in keyed]
-    first.append('bism:"data:image/png;base64,%s"' % b64(os.path.join(A, 'bismillah-mask.png')))
     rest_keys = sorted(k for k in keyed if k not in COVER)
     rest = ['%s:"data:image/webp;base64,%s"' % (k, b64(keyed[k])) for k in rest_keys]
+    rest.append('bism:"data:image/png;base64,%s"' % b64(os.path.join(A, 'bismillah-mask.png')))
     tag = '<script>window.__setAssets&&window.__setAssets({%s});</script>'
-    return tag % ','.join(first) + '\n' + tag % ','.join(rest), [k for k in COVER if k in keyed] + rest_keys
+    return tag % ','.join(first) + '\n' + tag % ','.join(rest), [k for k in COVER if k in keyed] + rest_keys + ['bism']
 
 
 def main():

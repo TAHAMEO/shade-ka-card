@@ -11,8 +11,6 @@ src, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
 
 LATIN = ''.join(chr(c) for c in range(0x20, 0x7F)) + ' ·–—‘’“”•…×é♥'
-# only the dua on the invitation page is set in Arabic type (the Bismillah is artwork)
-ARABIC = 'اللَّهُمَّ اجْعَلْهُ زَوَاجًا مُبَارَكًا مَيْمُونًا «» '
 
 def run(name, ttf, text, axes=None, out_name=None):
     f = TTFont(os.path.join(src, ttf), lazy=False)
@@ -35,9 +33,8 @@ def run(name, ttf, text, axes=None, out_name=None):
     f.save(p)
     print(f'{name:28s} {os.path.getsize(p)/1024:7.1f} KB')
 
-run('josefin', 'JosefinSans[wght].ttf', LATIN, axes={'wght': (300, 600)})
 run('cormorant', 'CormorantGaramond[wght].ttf', LATIN, axes={'wght': (400, 700)})
 run('cormorant-italic', 'CormorantGaramond-Italic[wght].ttf', LATIN, axes={'wght': (400, 600)})
+# Cinzel is only used when painting the venue's sign (src/tools/art/hero.js)
 run('cinzel', 'Cinzel[wght].ttf', LATIN, axes={'wght': (400, 700)})
 run('pinyon', 'PinyonScript-Regular.ttf', LATIN)
-run('amiri', 'Amiri-Regular.ttf', ARABIC + ' ()')
