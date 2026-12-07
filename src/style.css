@@ -258,8 +258,6 @@ button { font: inherit; color: inherit; }
   font: 400 min(33px, 8.2vw) / 1.2 var(--script); color: var(--mauve); white-space: nowrap;
   display: flex; align-items: center; justify-content: center; gap: .25em;
 }
-.script-h .sw { width: 1.35em; height: .4em; color: #a98a7e; flex: none; }
-.script-h .sw.r { transform: scaleX(-1); }
 
 /* torn watercolour paper between sections */
 .band {
@@ -317,24 +315,6 @@ button { font: inherit; color: inherit; }
 .cd b.tick { animation: tick .5s ease; }
 @keyframes tick { 0% { opacity: .35; transform: translateY(-4px); } 100% { opacity: 1; transform: none; } }
 .cd-done { margin-top: 18px; font: italic 500 20px / 1.4 var(--serif); color: var(--ink); }
-
-/* ---------------------------------------------------------------- schedule */
-.sched { padding-bottom: 54px; }
-.tl { position: relative; max-width: 330px; margin: 30px auto 0; }
-.tl-list { list-style: none; position: relative; z-index: 1; }
-.tl-row {
-  display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; min-height: 78px;
-  opacity: .3; transition: opacity .7s ease;
-}
-.tl-row.on { opacity: 1; }
-.tl-time { text-align: right; font: 500 23px / 1 var(--serif); color: #5d4447; white-space: nowrap; }
-.tl-time small { font-size: .62em; letter-spacing: .06em; margin-left: 3px; }
-.tl-dot { justify-self: center; width: 6px; height: 6px; border-radius: 50%; background: #8c6a6b; box-shadow: 0 0 0 4px var(--paper); }
-.tl-ev { text-align: left; font: 600 15.5px / 1.18 var(--serif); color: #6b5355; letter-spacing: .02em; }
-.tl-line { position: absolute; left: 50%; top: 0; height: 0; width: 1px; margin-left: -.5px; background: rgba(120, 86, 88, .34); z-index: 0; }
-.tl-line i { position: absolute; left: -.5px; top: 0; width: 2px; height: var(--fill, 0px); background: linear-gradient(#8a3240, #6c1d2c); border-radius: 1px; }
-.tl-rose { position: absolute; left: 50%; top: 0; z-index: 2; width: 46px; height: 46px; margin: -23px 0 0 -23px; transform: translate3d(0, var(--ry, 0px), 0); will-change: transform; pointer-events: none; }
-.tl-rose i { position: absolute; inset: 0; display: block; background: var(--img-tlrose) center / contain no-repeat; transform: rotate(var(--rr, 0deg)); filter: drop-shadow(0 4px 4px rgba(70, 10, 22, .28)); }
 
 /* ---------------------------------------------------------------- location */
 .loc { padding-bottom: 40px; }

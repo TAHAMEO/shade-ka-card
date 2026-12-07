@@ -610,12 +610,6 @@
       61);
   }
 
-  /* ================================================================ TIMELINE ROSE */
-  function tlRose(g, w, h) {
-    var deep = { core: '#170205', dark: '#3a0711', mid: '#661020', light: '#8f2235', rim: '#bf5363' };
-    F.rose(g, w / 2, h / 2, w * .36, deep, RNG(91), { squash: .86, light: -2.2, open: true, rot: .4, tilt: .1, cs: .2 });
-  }
-
   /* ================================================================ VENUE: the marquee in watercolour */
   function venue(g, w, h) {
     var rnd = RNG(101), ground = h - 150, cx = w / 2;
@@ -720,7 +714,6 @@
     swans: { w: SW.w, h: SW.h, draw: L(heroSwans) },
     rosesl: { w: 620, h: 1060, draw: L(rosesLeft) },
     rosesr: { w: 620, h: 1060, draw: L(rosesRight) },
-    tlrose: { w: 180, h: 180, draw: L(tlRose) },
     venue: { w: 1080, h: 820, draw: L(venue) }
   };
 })();

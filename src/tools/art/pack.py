@@ -23,7 +23,6 @@ LAYERS = {
     'swans': (0.6, 82, 86, None),
     'rosesl': (1.0, 80, 84, None),
     'rosesr': (1.0, 80, 84, None),
-    'tlrose': (0.6, 86, 90, None),
     'venue': (0.9, 78, 84, None),
 }
 

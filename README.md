@@ -23,8 +23,6 @@ phone or desktop browser.
    Each line blurs into view as it arrives:
    - The Bismillah and the full wording of the card.
    - **The Celebration Begins In**: a live countdown.
-   - **Schedule of Events**: a red rose travels down the timeline as the
-     guest scrolls.
    - **Location**: Sultanat Marquee, with Directions and Add to Calendar
      buttons, while gold leaf drifts down.
    - The couple's names, the R.S.V.P names from the card, Share and Watch
@@ -45,11 +43,8 @@ invitation.
 
 ## Editing
 
-- `CONFIG` at the top of `src/app.js` holds:
-  - the event times, used by the countdown and the calendar file;
-  - the **Schedule of Events**. Only the 1:00 PM start comes from the printed
-    card; the other times are a suggested programme to confirm or change. An
-    empty list hides the section.
+- `CONFIG` at the top of `src/app.js` holds the event times, used by the
+  countdown and the calendar file.
 - The visible text is in `src/template.html`.
 - To rebuild, run `python3 -I src/tools/build.py`, which writes `index.html`.
 - Once the page has a public address, rebuild with an absolute preview URL:
@@ -68,10 +63,10 @@ Pillow and fontTools; the canvas scenes need Node with Playwright.
   - the velvet top flap and the wax seal.
 
   Run it with `python3 -I src/tools/art/envelope.py src/assets/b`.
-- `hero.js` (with `flora.js`) paints the arch, the swans, the rose corners,
-  the timeline rose and the marquee on a canvas in headless Chromium. Render
-  it with `node src/tools/art/render.js src/tools/art/hero.js <png_dir>`, then
-  give it the watercolour finish and pack it with
+- `hero.js` (with `flora.js`) paints the arch, the swans, the rose corners
+  and the marquee on a canvas in headless Chromium. Render it with
+  `node src/tools/art/render.js src/tools/art/hero.js <png_dir>`, then give it
+  the watercolour finish and pack it with
   `python3 -I src/tools/art/pack.py <png_dir> src/assets/b`.
 - `paper.py` makes the torn paper band and the paper texture.
 - `og.py` makes the link-preview picture, `og.jpg`.

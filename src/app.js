@@ -10,14 +10,6 @@
     title: 'Barat Ceremony — Kainat & Areeb',
     venue: 'Sultanat Marquee, Bahawalpur',
     details: 'Mr. & Mrs. Javed Buttar request the honour of your presence at the Barat ceremony of their beloved daughter Kainat Javed with Areeb Ali.',
-    // Schedule of Events. Only the 1:00 PM start is printed on the card; the rest is a
-    // suggested programme, so change the times and names here (or empty the list to hide it).
-    schedule: [
-      ['1:00', 'PM', 'Barat', 'Arrival'],
-      ['2:00', 'PM', 'Nikah', 'Ceremony'],
-      ['3:00', 'PM', 'Lunch', ''],
-      ['4:30', 'PM', 'Rukhsati', '']
-    ],
     musicOnByDefault: true
   };
 
@@ -674,47 +666,7 @@
   })();
 
   /* ==================================================================
-     SCHEDULE — a rose travels down the line as the guest scrolls
-     ================================================================== */
-  var Timeline = (function () {
-    var tl = $('#tl'), list = $('#tlList'), line = $('#tlLine'), fill = $('#tlFill'), rose = $('#tlRose');
-    var rows = [], dots = [], lastY = -1;
-    if (!CONFIG.schedule.length) { $('#schedSec').hidden = true; return { layout: function () { }, update: function () { } }; }
-    CONFIG.schedule.forEach(function (ev) {
-      var li = document.createElement('li'); li.className = 'tl-row';
-      var tm = document.createElement('span'); tm.className = 'tl-time';
-      tm.appendChild(document.createTextNode(ev[0]));
-      var sm = document.createElement('small'); sm.textContent = ev[1]; tm.appendChild(sm);
-      var dot = document.createElement('span'); dot.className = 'tl-dot';
-      var nm = document.createElement('span'); nm.className = 'tl-ev';
-      nm.appendChild(document.createTextNode(ev[2]));
-      if (ev[3]) { nm.appendChild(document.createElement('br')); nm.appendChild(document.createTextNode(ev[3])); }
-      li.appendChild(tm); li.appendChild(dot); li.appendChild(nm);
-      list.appendChild(li); rows.push(li);
-    });
-    function layout() {
-      dots = rows.map(function (r) { return r.offsetTop + r.offsetHeight / 2; });
-      line.style.top = dots[0] + 'px';
-      line.style.height = (dots[dots.length - 1] - dots[0]) + 'px';
-      lastY = -1; update();
-    }
-    function update() {
-      if (!dots.length) return;
-      var r = tl.getBoundingClientRect(), vh = window.innerHeight;
-      if (r.bottom < -100 || r.top > vh + 100) return;
-      var y = clamp(vh * .56 - r.top, dots[0], dots[dots.length - 1]);
-      if (Math.abs(y - lastY) < .3) return;
-      lastY = y;
-      rose.style.setProperty('--ry', y.toFixed(1) + 'px');
-      rose.style.setProperty('--rr', ((y - dots[0]) * .45).toFixed(1) + 'deg');
-      fill.style.setProperty('--fill', (y - dots[0]).toFixed(1) + 'px');
-      rows.forEach(function (row, i) { row.classList.toggle('on', dots[i] <= y + 6); });
-    }
-    return { layout: layout, update: update };
-  })();
-
-  /* ==================================================================
-     SCROLL — hero parallax, the timeline rose, which petals fall
+     SCROLL — hero parallax, which petals fall
      ================================================================== */
   var ticking = false, locSec = $('#locSec');
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
@@ -722,7 +674,6 @@
     ticking = false;
     var y = window.pageYOffset || root.scrollTop || 0, hh = hero.offsetHeight;
     if (y <= hh + 40) hero.style.setProperty('--py', (reduced ? 0 : Math.min(y, hh)).toFixed(1));
-    Timeline.update();
     if (!opened) return;
     var m = 'none';
     if (y < hh * .7) m = 'blush';
@@ -774,7 +725,7 @@
   /* ==================================================================
      BOOT
      ================================================================== */
-  function layoutAll() { layoutHero(); Timeline.layout(); FX.resize(); onScroll(); }
+  function layoutAll() { layoutHero(); FX.resize(); onScroll(); }
   var rz = null;
   window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(layoutAll, 120); });
   layoutAll();
@@ -787,5 +738,4 @@
     setTimeout(function () { Sound.prerender(); }, 900);
   });
   pageReady.then(function () { layoutAll(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { Timeline.layout(); });
 })();
