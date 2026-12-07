@@ -25,8 +25,8 @@ phone or desktop browser.
    - **The Celebration Begins In**: a live countdown.
    - **Location**: Sultanat Marquee, with Directions and Add to Calendar
      buttons, while gold leaf drifts down.
-   - The couple's names, the R.S.V.P names from the card, Share and Watch
-     again buttons, and a watercolour of the marquee.
+   - The date, the R.S.V.P names from the card, Share and Watch again
+     buttons, and a watercolour of the marquee.
 
 Soft harp-and-bell music starts with the tap, and a round button pauses it.
 With "reduce motion" switched on, the envelope simply fades into the

@@ -341,7 +341,6 @@ button { font: inherit; color: inherit; }
 /* ---------------------------------------------------------------- closing */
 .close { padding: 6px 30px 0; }
 .guest-line { font: italic 500 19px / 1.45 var(--serif); color: var(--ink); margin-bottom: 6px; }
-.sig { font: 400 48px / 1.2 var(--script); color: var(--wine); }
 .sig-date { font: 600 14px / 1 var(--serif); letter-spacing: .34em; color: var(--muted); margin-top: 4px; }
 /* R.S.V.P names, as printed on the card */
 .rsvp { margin-top: 30px; }
